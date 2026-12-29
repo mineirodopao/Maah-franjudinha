@@ -19,3 +19,17 @@ document.getElementById("papagaio").addEventListener("click", () => {
   void balao.offsetWidth;
   balao.classList.add("fala");
 });
+
+/* Origem da visita: escolhe o código de venda do botão Telegram.
+   O painel do Rise mostra as vendas de cada código. */
+function origemDaVisita(navegador, veioDe) {
+  let site = "";
+  try { site = new URL(veioDe).hostname; } catch (erro) { /* sem origem */ }
+
+  if (/Instagram/i.test(navegador) || /(^|\.)instagram\.com$/.test(site)) return "instagram";
+  if (/TikTok|musical_ly|BytedanceWebview|trill/i.test(navegador) || /(^|\.)tiktok\.com$/.test(site)) return "tiktok";
+  return "site-outros";
+}
+
+document.getElementById("telegram").href =
+  "https://meusbots.vip/l/xf3iyevp?cv=" + origemDaVisita(navigator.userAgent, document.referrer);
