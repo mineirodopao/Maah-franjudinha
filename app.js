@@ -22,7 +22,11 @@ document.getElementById("papagaio").addEventListener("click", () => {
 
 /* Origem da visita: escolhe o código de venda do botão Telegram.
    O painel do Rise mostra as vendas de cada código. */
-function origemDaVisita(navegador, veioDe) {
+function origemDaVisita(navegador, veioDe, caminho) {
+  /* Links próprios das outras contas do TikTok: /2 e /3. */
+  const conta = /^\/([23])\/?$/.exec(caminho);
+  if (conta) return "tiktok" + conta[1];
+
   let site = "";
   try { site = new URL(veioDe).hostname; } catch (erro) { /* sem origem */ }
 
@@ -32,4 +36,4 @@ function origemDaVisita(navegador, veioDe) {
 }
 
 document.getElementById("telegram").href =
-  "https://meusbots.vip/l/xf3iyevp?cv=" + origemDaVisita(navigator.userAgent, document.referrer);
+  "https://meusbots.vip/l/xf3iyevp?cv=" + origemDaVisita(navigator.userAgent, document.referrer, location.pathname);
